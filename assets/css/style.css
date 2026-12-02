@@ -1,0 +1,365 @@
+/* ==========================================================
+   A Bichão do Mar · Centro de Saberes das Águas
+   Paleta e tipografia da Identidade Visual (Estúdio Caetê)
+   ========================================================== */
+@font-face{font-family:"QT Jupiter";src:url(../fonts/QTJupiter.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Prompt";src:url(../fonts/Prompt-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Prompt";src:url(../fonts/Prompt-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Prompt";src:url(../fonts/Prompt-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --vermelho:#C62E2A; --vinho:#9B2A23; --areia:#F5E9D9; --branca:#FFFCE6;
+  --turquesa:#4FA5AC; --azul:#36659F; --verde:#3F8B5E; --rosa:#E3A7BE;
+  --laranja:#DA9B51; --cinza:#4E4D4D; --fundo:#0f2a4a;
+  --radius:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--areia);color:var(--cinza);font:300 clamp(16px,1.05vw,18px)/1.65 "Prompt",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+strong{font-weight:600}
+.jupiter{font-family:"QT Jupiter",Georgia,serif;font-weight:400;letter-spacing:.01em;line-height:1.02;text-transform:uppercase}
+h2.jupiter{font-size:clamp(2.2rem,5vw,4.4rem);color:var(--vermelho);margin:.2em 0 .5em}
+.wrap{width:min(1180px,90vw);margin-inline:auto;position:relative;z-index:2}
+.wrap--narrow{width:min(820px,90vw)}
+.center{text-align:center}
+.center-block{display:table;margin-inline:auto}
+.eyebrow{font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--vermelho);margin:0 0 .6em}
+.lead{font-size:clamp(1.1rem,1.5vw,1.35rem);color:var(--cinza);font-weight:400}
+section{position:relative}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5em;background:var(--vermelho);color:var(--branca);text-decoration:none;font-weight:600;padding:1em 1.8em;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:600;box-shadow:0 8px 0 var(--vinho);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(3px);box-shadow:0 5px 0 var(--vinho)}
+.btn--small{padding:.65em 1.2em;font-size:.85rem;box-shadow:0 4px 0 var(--vinho)}
+.btn--big{font-size:clamp(1rem,1.4vw,1.2rem);padding:1.15em 2.2em}
+.btn--block{width:100%;justify-content:center}
+.btn--pink{background:var(--rosa);color:var(--fundo);box-shadow:0 8px 0 #b9788f}
+.btn--blue{background:var(--azul);box-shadow:0 8px 0 #234a78}
+.pill{display:inline-block;background:#e2efe6;color:var(--verde);font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:.45em 1em;border-radius:99px}
+.pill--light{background:rgba(255,255,255,.15);color:var(--branca)}
+.chip{display:inline-block;padding:.6em 1.2em;border-radius:99px;text-decoration:none;font-weight:600;font-size:.9rem}
+.chip--red{background:#f6d0cc;color:var(--vermelho)}
+.chip--orange{background:#f5dfc0;color:#8a5a1c}
+.tag{font-family:"QT Jupiter";text-transform:uppercase;font-size:clamp(1rem,1.6vw,1.5rem);padding:.35em .8em;display:inline-block}
+.tag--red{background:var(--vermelho);color:var(--branca);transform:rotate(-2deg)}
+.midcta{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:3rem}
+.midcta span{font-size:.9rem;opacity:.8}
+.midcta--center{justify-content:center}
+
+/* ---------- caixas de título (recorte rústico) ---------- */
+.boxtitle{display:flex;flex-direction:column;align-items:flex-start;gap:.08em;font-family:"QT Jupiter";font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,5.5vw,4.8rem);line-height:1;margin:.2em 0 .6em}
+.boxtitle--big{font-size:clamp(2.6rem,7vw,6.2rem)}
+.boxtitle--center{align-items:center}
+.bx{display:inline-block;padding:.12em .35em .05em;clip-path:polygon(0 6%,4% 0,52% 4%,100% 0,98% 52%,100% 100%,46% 96%,2% 100%,1% 48%)}
+.boxtitle .bx:nth-child(2){margin-left:1.2em;transform:rotate(1.5deg)}
+.boxtitle .bx:nth-child(3){margin-left:2.2em;transform:rotate(-1.5deg)}
+.boxtitle--center .bx:nth-child(n){margin-left:0}
+.bx--red{background:var(--vermelho);color:var(--branca)}
+.bx--pink{background:var(--rosa);color:var(--vermelho)}
+.bx--orange{background:var(--laranja);color:var(--branca)}
+.bx--blue{background:var(--azul);color:var(--branca)}
+.bx--paper{background:#f3d9cf;color:var(--vermelho)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,40px);transition:background .4s,box-shadow .4s}
+.nav.is-solid{background:rgba(245,233,217,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav__brand{display:flex;align-items:center;gap:.7em;text-decoration:none;font-weight:600;color:var(--vermelho);font-size:.9rem}
+.nav__brand img{width:54px;height:auto;filter:brightness(0) saturate(100%) invert(22%) sepia(78%) saturate(2400%) hue-rotate(347deg) brightness(88%)}
+
+/* ==========================================================
+   HERO — a capa da Identidade Visual, montada em camadas
+   ========================================================== */
+.hero{height:260vh;background:var(--areia)}
+.hero__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--areia)}
+/* caixa 16:9 em "cover": as % abaixo seguem o slide da apresentação */
+.hero__stage::before{content:"";position:absolute;inset:0;background:var(--vermelho);opacity:var(--red,0);z-index:20;pointer-events:none}
+.hero__water{position:absolute;top:0;right:0;bottom:0;width:31.5%;background:url(../img/mar.webp) center/cover}
+.L{position:absolute;margin:0;will-change:transform;transform-origin:50% 50%}
+.L img{width:100%}
+.L--logo{left:5%;top:9%;width:35%;z-index:9}
+.L--estrela{left:40%;top:1.5%;width:21%;z-index:3}
+.L--coqueiro{left:32.5%;top:38%;width:21%;z-index:2}
+.L--pranchas{left:29%;top:52%;width:19%;z-index:1}
+.L--bichao{left:41%;top:10%;width:49.5%;z-index:5}
+.L--buzio{left:72.5%;top:14%;width:16.5%;z-index:7}
+.L--cobra{left:82%;top:24%;width:17%;z-index:4}
+.L--peixe{left:82%;top:79%;width:19%;z-index:8}
+.L--estrelamar{left:50%;top:79%;width:14%;z-index:8}
+@media (min-aspect-ratio:16/9){ /* telas muito largas: ancorar o "cover" */
+  .hero__stage{--k:1}
+}
+.hero__claim{position:absolute;left:7%;bottom:9%;z-index:9}
+.hero__reveal{position:absolute;inset:0;z-index:21;display:grid;place-content:center;text-align:center;color:var(--branca);opacity:0;pointer-events:none;padding:0 6vw}
+.hero__reveal .eyebrow{color:var(--branca);opacity:.85}
+.hero__reveal h2{font-size:clamp(3rem,10vw,9.5rem);margin:.1em 0 0;color:var(--branca)}
+.hero__scroll{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--branca);background:var(--vermelho);padding:.7em 1.3em .7em 1.1em;border-radius:99px;box-shadow:0 6px 18px rgba(155,42,35,.35);display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;transition:opacity .4s}
+.hero__scroll span{width:1.5px;height:16px;background:currentColor;animation:drip 1.8s ease-in-out infinite;transform-origin:top;border-radius:2px}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero__scroll.is-hidden{opacity:0}
+
+/* layout mobile (retrato): recompõe a colagem na vertical */
+@media (max-aspect-ratio:1/1){
+  .hero__water{width:42%;top:0;bottom:auto;height:62%}
+  .L--logo{left:4%;top:9%;width:66%}
+  .L--estrela{left:58%;top:6%;width:34%}
+  .L--coqueiro{left:-6%;top:42%;width:38%}
+  .L--pranchas{left:-4%;top:58%;width:34%}
+  .L--bichao{left:8%;top:40%;width:100%}
+  .L--buzio{left:66%;top:30%;width:32%}
+  .L--cobra{left:80%;top:44%;width:26%}
+  .L--peixe{left:58%;top:86%;width:44%}
+  .L--estrelamar{left:6%;top:84%;width:28%}
+  .hero__claim{left:0;right:0;bottom:13%;top:auto;text-align:center;white-space:nowrap;z-index:9}
+  .hero__claim .tag{font-size:clamp(.8rem,4.2vw,1rem)}
+  .hero__scroll{bottom:14px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--vermelho);color:var(--branca);overflow:hidden;padding:18px 0;position:relative;z-index:5;transform:rotate(-1.2deg);margin:-14px -2vw 0;width:104vw}
+.marquee__track{display:flex;gap:2.2rem;white-space:nowrap;width:max-content;animation:marq 32s linear infinite;font-family:"QT Jupiter";text-transform:uppercase;font-size:clamp(1.3rem,2.4vw,2.2rem)}
+.marquee i{font-style:normal;color:var(--laranja)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- 2. dor ---------- */
+.pain{height:220vh}
+.pain__pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(1100px,88vw);margin:auto}
+.pain__text{font-size:clamp(1.6rem,3.6vw,3.3rem);line-height:1.25;font-weight:400;color:var(--vinho);margin:0}
+.pain__text .w{opacity:.14;transition:opacity .15s}
+
+/* ---------- 3. chamado ---------- */
+.call{padding:14vh 0 16vh;overflow:hidden}
+.call__mermaid{position:absolute;width:min(520px,60vw);top:4vh;left:-40vw;opacity:.9;filter:brightness(0) saturate(100%) invert(80%) sepia(22%) saturate(600%) hue-rotate(300deg);z-index:1}
+.call__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:6vw;align-items:center}
+.call__img{position:relative}
+.call__img>img:first-child{width:100%;max-width:460px;margin:auto}
+.call__star{position:absolute;width:34%;top:-4%;right:0}
+
+/* ---------- 4. poderes (horizontal) ---------- */
+.powers{background:var(--branca)}
+.powers__pin{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.powers__head{margin-bottom:2vh}
+.powers__head .eyebrow{margin:0}
+.powers__head h2{max-width:26ch;font-size:clamp(1.8rem,3.2vw,3rem)}
+.powers__track{display:flex;gap:3vw;padding:0 5vw;width:max-content}
+.power{position:relative;width:min(470px,78vw);height:min(56vh,500px);border-radius:var(--radius);padding:2.2rem;color:var(--branca);overflow:hidden;flex:none}
+.power h3{font-size:clamp(2rem,3.2vw,3rem);margin:.2em 0 .4em}
+.power p{max-width:28ch;position:relative;z-index:2;margin:0}
+.power__n{font-family:"QT Jupiter";font-size:1.1rem;opacity:.7}
+.power img{position:absolute;right:-8%;bottom:-6%;width:62%;z-index:1}
+.power--orange{background:var(--laranja)}
+.power--green{background:var(--verde)}
+.power--red{background:var(--vermelho)}
+.power--quote{background:var(--azul);display:flex;flex-direction:column;justify-content:center}
+.power--quote p{font-size:clamp(2rem,3.4vw,3.2rem);max-width:none;line-height:1.05}
+
+/* ---------- 5. passo 1 ---------- */
+.step1{padding:16vh 0;overflow:hidden;background:linear-gradient(180deg,var(--areia),#f2dcc4)}
+.step1__pranchas{position:absolute;right:-4vw;top:8vh;width:min(360px,30vw);opacity:.95}
+.step1__coqueiro{position:absolute;right:16vw;bottom:-6vh;width:min(260px,22vw);opacity:.9}
+.step1__lead{max-width:44ch}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;max-width:960px}
+.card{background:var(--branca);border-radius:var(--radius);padding:1.6rem;box-shadow:0 10px 30px rgba(155,42,35,.08)}
+.card h3{font-weight:600;color:var(--vermelho);margin:.4em 0 .3em;font-size:1.1rem}
+.card p{margin:0;font-size:.95rem}
+.card__ic{font-size:1.8rem}
+
+/* ---------- 6. mergulho ---------- */
+.dive{height:360vh}
+.dive__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.dive__bg{position:absolute;inset:0;background:linear-gradient(180deg,#f2dcc4 0%,#9fd3d4 22%,var(--turquesa) 40%,var(--azul) 65%,#1b3d6b 82%,var(--fundo) 100%);background-size:100% 500%;background-position:50% 0%}
+.dive__light{position:absolute;inset:-20% -10% auto;height:80%;background:repeating-linear-gradient(100deg,transparent 0 60px,rgba(255,255,255,.08) 60px 90px);filter:blur(8px);opacity:0;mix-blend-mode:screen}
+.dive__bubbles{position:absolute;inset:0}
+.dive__bubbles i{position:absolute;bottom:-20px;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;animation:bub linear infinite}
+@keyframes bub{to{transform:translateY(-115vh) translateX(20px)}}
+.dive__baleia{position:absolute;width:min(760px,80vw);left:50%;top:110%;transform:translateX(-50%);opacity:.95}
+.dive__peixe{position:absolute;width:min(300px,40vw);top:30%;left:110%}
+.dive__mermaid{position:absolute;width:min(300px,40vw);top:20%;left:-40%;filter:brightness(0) invert(1);opacity:.85}
+.dive__meter{position:absolute;right:clamp(16px,4vw,60px);top:50%;transform:translateY(-50%);font-family:"QT Jupiter";color:var(--branca);font-size:clamp(1.6rem,3vw,2.6rem);writing-mode:vertical-rl;opacity:.85;mix-blend-mode:difference}
+.dive__lines{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 8vw}
+.dive__line{grid-area:1/1;margin:0;font-size:clamp(1.6rem,3.6vw,3.2rem);font-weight:400;color:var(--branca);opacity:0;max-width:20ch;line-height:1.2;text-shadow:0 2px 30px rgba(0,0,0,.15)}
+.dive__line:first-child{color:var(--vinho);text-shadow:none}
+.dive__line--title{display:flex;flex-direction:column;align-items:center;gap:1rem;max-width:none}
+.dive__line--title .bx{font-size:clamp(2.6rem,8vw,7rem)}
+
+/* ---------- 7. corpo oceânico ---------- */
+.ocean{background:var(--fundo);color:#d8e4f2;padding:6vh 0 22vh}
+.ocean strong{color:var(--branca)}
+.ocean__grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:start}
+.ocean__sub{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.4rem,2.4vw,2rem);color:var(--branca);line-height:1.3;margin-top:0}
+.ocean .btn{margin-top:1.5rem}
+.path{list-style:none;margin:0;padding:2rem;border-radius:var(--radius);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.path__item{display:flex;gap:1rem;padding:1rem 0}
+.path__item+.path__item{border-top:1px solid rgba(255,255,255,.1)}
+.path__item>span{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(227,167,190,.2);color:var(--rosa);display:grid;place-items:center;font-weight:600;font-size:.8rem}
+.path__item h3{margin:0 0 .2em;color:var(--branca);font-weight:600;font-size:1.05rem}
+.path__item p{margin:0;font-size:.93rem}
+.wave{position:absolute;left:0;width:100%;height:90px}
+.wave--bottom{bottom:-1px}
+.wave path{fill:var(--areia)}
+
+/* ---------- 8. pra quem ---------- */
+.forwho{padding:14vh 0}
+.checks{list-style:none;padding:0;margin:2.5rem auto 0;max-width:760px;display:grid;gap:.9rem}
+.checks li{background:var(--branca);border-radius:16px;padding:1.1rem 1.3rem 1.1rem 3.6rem;position:relative;font-size:1.05rem}
+.checks li::before{content:"✦";position:absolute;left:1.2rem;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--vermelho);color:var(--branca);display:grid;place-items:center;font-size:.8rem}
+.forwho__not{max-width:760px;margin:2rem auto 0;text-align:center;font-size:.98rem;opacity:.85}
+
+/* ---------- 9. autora ---------- */
+.author{padding:12vh 0;background:var(--branca);overflow:hidden}
+.author__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
+.author__img{position:relative}
+.author__star{position:absolute;width:28%;left:-4%;bottom:0}
+.author__links{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+
+/* ---------- 10. oráculo ---------- */
+.oracle{padding:14vh 0;background:linear-gradient(180deg,var(--areia),#f3dcd2)}
+.oracle h2{color:var(--cinza)}
+.oracle__intro{max-width:52ch;margin:0 auto 2.5rem}
+.oracle__card{width:min(520px,90vw);height:470px;margin:0 auto 2rem;perspective:1400px;cursor:pointer}
+.oracle__inner{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.oracle__card.is-open .oracle__inner{transform:rotateY(180deg)}
+.oracle__face{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px rgba(155,42,35,.18)}
+.oracle__back{background:var(--vermelho);display:grid;place-items:center;align-content:center;gap:1rem;color:var(--branca);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.oracle__back img{width:60%;filter:drop-shadow(0 6px 0 var(--vinho))}
+.oracle__front{background:var(--branca);transform:rotateY(180deg);padding:1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.oracle__bar{align-self:stretch;background:var(--vermelho);color:var(--branca);border-radius:12px;padding:.7em 1em;display:flex;justify-content:space-between;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.oracle__bar small{background:rgba(255,255,255,.2);padding:0 .7em;border-radius:99px;letter-spacing:0;text-transform:none}
+.oracle__title{font-size:clamp(1.6rem,3vw,2.2rem);margin:.3em 0 0}
+.oracle__msg{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;line-height:1.4;margin:0;color:var(--cinza)}
+.oracle__practice{background:#fbeee2;border:1px solid #f0d6bb;border-radius:14px;padding:1rem;text-align:left;font-size:.9rem}
+.oracle__practice strong{display:block;color:var(--laranja);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- 11. oferta ---------- */
+.offer{padding:14vh 0;background:var(--branca)}
+.offer__grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-top:2rem;align-items:stretch}
+.offer__card{background:var(--areia);border-radius:var(--radius);padding:2.4rem}
+.offer__card h3{color:var(--vermelho);font-size:2rem;margin:0 0 1rem}
+.offer__list{list-style:none;padding:0;margin:0;display:grid;gap:.85rem}
+.offer__list li{padding-left:2rem;position:relative}
+.offer__list li::before{content:"";position:absolute;left:0;top:.35em;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/80% no-repeat}
+.offer__price{background:var(--vermelho);color:var(--branca);border-radius:var(--radius);padding:2.4rem;display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden}
+.offer__price .btn{background:var(--branca);color:var(--vermelho);box-shadow:0 8px 0 var(--vinho);margin-top:auto}
+.offer__tag{background:var(--laranja);padding:.35em .9em;border-radius:99px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.offer__date{font-weight:600;font-size:1.2rem;margin:1rem 0 1.4rem}
+.offer__label{margin:0;opacity:.8;font-size:.85rem;text-transform:uppercase;letter-spacing:.18em}
+.offer__value{font-size:clamp(3rem,6vw,4.6rem);margin:0;line-height:1}
+.offer__terms{margin:.4rem 0 2rem;opacity:.85;font-size:.95rem}
+.offer__scarcity{font-size:.85rem;margin:1.2rem 0 0;display:flex;gap:.6em;align-items:center;opacity:.9}
+.dot{width:9px;height:9px;border-radius:50%;background:#7CF0A0;box-shadow:0 0 0 0 rgba(124,240,160,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(124,240,160,0)}100%{box-shadow:0 0 0 0 rgba(124,240,160,0)}}
+
+/* ---------- 12. faq ---------- */
+.faq{padding:12vh 0}
+.faq h2{margin-bottom:1.2em}
+details{background:var(--branca);border-radius:16px;margin-bottom:.8rem;padding:0 1.4rem}
+summary{cursor:pointer;list-style:none;padding:1.2rem 2rem 1.2rem 0;font-weight:600;color:var(--vinho);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.6rem;color:var(--vermelho);transition:transform .3s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{margin:0 0 1.2rem}
+
+/* ---------- 13. cta final ---------- */
+.final{background:var(--vermelho);color:var(--branca);padding:16vh 0;overflow:hidden}
+.final__logo{width:min(300px,60vw);margin:0 auto 1.5rem;background:var(--areia);border-radius:50%;padding:clamp(18px,3vw,36px);box-shadow:0 12px 0 var(--vinho)}
+.final__title{color:var(--branca)!important;font-size:clamp(2.4rem,6vw,5.4rem)!important}
+.final__text{max-width:46ch;margin:0 auto 2.2rem;font-size:1.1rem}
+.final .btn{background:var(--branca);color:var(--vermelho);box-shadow:0 8px 0 var(--vinho)}
+.final__small{font-size:.85rem;opacity:.8;margin-top:1.4rem}
+.final__estrela{position:absolute;width:min(240px,28vw);left:4vw;top:8vh}
+.final__estrela2{position:absolute;width:min(200px,24vw);right:5vw;bottom:8vh}
+
+.footer{background:var(--vinho);color:#f3d6d0;padding:2.4rem 0;font-size:.9rem}
+.footer__grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+.footer p{margin:.2em 0}
+.footer__name{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--branca)}
+
+.whats-float{position:fixed;right:18px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.2);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.whats-float.is-on{transform:scale(1)}
+
+/* ---------- animações utilitárias ---------- */
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:900px){
+  .call__grid,.ocean__grid,.author__grid,.offer__grid{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+  .nav__brand span{display:none}
+  .step1__pranchas{opacity:.35}
+  .step1__coqueiro{display:none}
+  .power{height:62vh}
+}
+@media (max-width:520px){
+  .cards{grid-template-columns:1fr}
+  .boxtitle .bx:nth-child(2){margin-left:.6em}
+  .boxtitle .bx:nth-child(3){margin-left:1em}
+  .oracle__card{height:520px}
+}
+/* ---------- celular ---------- */
+.whats-float__txt{display:none}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{width:88vw}
+  /* barra fixa de CTA no rodapé */
+  .whats-float{left:12px;right:12px;bottom:12px;width:auto;height:54px;border-radius:99px;gap:.6rem;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:1rem;text-decoration:none;transform:translateY(140%);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .whats-float.is-on{transform:translateY(0)}
+  .whats-float svg{width:22px;height:22px}
+  .whats-float__txt{display:inline}
+  .footer{padding-bottom:90px}
+  /* CTAs no meio da página ocupam a largura toda */
+  .midcta{flex-direction:column;align-items:stretch;text-align:center;gap:.7rem}
+  .midcta .btn,.ocean .btn,.final .btn{width:100%;justify-content:center;text-align:center}
+  /* cards compactos: ícone à esquerda */
+  .cards{grid-template-columns:1fr;gap:.7rem;margin-top:2rem}
+  .card{display:grid;grid-template-columns:44px 1fr;column-gap:.8rem;padding:1.1rem 1.2rem}
+  .card__ic{grid-row:span 2;font-size:1.6rem;line-height:1}
+  .card h3{margin:0 0 .15em}
+  .step1{padding:12vh 0 10vh}
+  /* poderes */
+  /* poderes: texto em cima, foto embaixo, livre do menu e da barra de CTA */
+  /* no celular os cards ficam empilhados (sem scroll lateral) */
+  .powers__pin{height:auto;padding:10vh 0}
+  .powers__head h2{font-size:1.7rem;margin:.15em 0 .6em}
+  .powers__track{flex-direction:column;width:auto;gap:1rem;padding:0 6vw;transform:none!important}
+  .power{width:100%;height:auto;padding:1.5rem 1.5rem 0;display:flex;flex-direction:column}
+  .power h3{font-size:2rem;margin:.1em 0 .3em}
+  .power p{font-size:1rem;line-height:1.55;max-width:none}
+  .power img{position:static;width:auto;max-width:78%;max-height:260px;object-fit:contain;align-self:flex-end;margin:.8rem -1.5rem 0 0}
+  .power--quote{padding:2rem 1.5rem}
+  .power--quote p{font-size:1.8rem}
+  /* dor: espaço do menu/barra e letra menor pra caber inteiro */
+  .pain__pin{padding:84px 0 88px}
+  .pain__text{font-size:clamp(1.2rem,5.4vw,1.55rem);line-height:1.35}
+  .pain__text .w{opacity:.25}
+  /* mergulho: medidor vai pro rodapé, na horizontal */
+  .dive__meter{writing-mode:horizontal-tb;top:78px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);font-size:1.3rem}
+  .dive__line--title .bx{font-size:2.6rem}
+  /* seções com menos respiro vertical */
+  .call,.forwho,.author,.oracle,.offer,.faq,.final{padding-block:10vh}
+  .ocean{padding-bottom:16vh}
+  .call__grid,.author__grid{gap:2rem}
+  .offer__card,.offer__price{padding:1.6rem}
+  .checks li{font-size:.98rem;padding:1rem 1rem 1rem 3.2rem}
+  .checks li::before{left:.9rem}
+  h2.jupiter{font-size:clamp(1.9rem,8.5vw,2.6rem)}
+  .final__title{font-size:clamp(2rem,9vw,2.8rem)!important}
+  .final__estrela{width:30vw;left:-6vw;top:2vh}
+  .final__estrela2{width:26vw;right:-4vw;bottom:4vh}
+  .oracle__card{height:500px}
+  .oracle__front{padding:1.1rem;gap:.8rem}
+  .oracle__msg{font-size:1.05rem}
+  summary{font-size:.98rem}
+}
+@media (max-width:360px){
+  .boxtitle{font-size:1.9rem}
+  .boxtitle--big{font-size:2.2rem}
+  .oracle__card{height:540px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
