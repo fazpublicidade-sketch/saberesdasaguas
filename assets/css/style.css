@@ -161,6 +161,8 @@ section{position:relative}
 .step1__pranchas{position:absolute;right:-4vw;top:8vh;width:min(360px,30vw);opacity:.95}
 .step1__coqueiro{position:absolute;right:16vw;bottom:-6vh;width:min(260px,22vw);opacity:.9}
 .step1__lead{max-width:44ch}
+.step1__kicker{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--vinho);margin:.9rem 0 0;max-width:40ch}
+.step1__kicker--after{margin:0 0 .6rem;color:var(--azul)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;max-width:960px}
 .card{background:var(--branca);border-radius:var(--radius);padding:1.6rem;box-shadow:0 10px 30px rgba(155,42,35,.08)}
 .card h3{font-weight:600;color:var(--vermelho);margin:.4em 0 .3em;font-size:1.1rem}
