@@ -215,6 +215,41 @@ section{position:relative}
 .author__star{position:absolute;width:28%;left:-4%;bottom:0}
 .author__links{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
 
+/* ---------- 9b. últimos eventos ---------- */
+.events{padding:14vh 0;background:var(--areia);overflow:hidden}
+.events__head{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;margin-bottom:2.5rem}
+.events__head .boxtitle{margin-bottom:0}
+.events__intro{font-size:1.1rem;margin:0 0 1rem}
+.events__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,20vw,280px);gap:14px}
+.ev{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#e8d6c2}
+.ev--wide{grid-column:span 2}
+.ev--tall{grid-row:span 2}
+.ev img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.ev:hover img{transform:scale(1.06)}
+.ev figcaption{position:absolute;left:12px;bottom:12px;display:flex;flex-direction:column;background:var(--branca);border-radius:14px;padding:.55em .9em;line-height:1.2;box-shadow:0 6px 0 rgba(155,42,35,.25)}
+.ev figcaption strong{color:var(--vermelho);font-size:.92rem}
+.ev figcaption span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);opacity:.8}
+.events__more{margin-top:2.2rem}
+
+/* ---------- 9c. depoimentos ---------- */
+.testi{position:relative;padding:14vh 0;background:var(--branca);overflow:hidden}
+.testi__title{font-size:clamp(2rem,4.4vw,3.6rem);color:var(--cinza);margin:.2em 0 3rem}
+.testi__estrela{position:absolute;width:min(180px,22vw);right:3vw;top:6vh;opacity:.9}
+.testi__track{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.tq{position:relative;margin:0;border-radius:var(--radius,28px);padding:2.2rem 1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;color:var(--branca)}
+.tq:nth-child(2){margin-top:28px}
+.tq--red{background:var(--vermelho)}
+.tq--blue{background:var(--azul)}
+.tq--orange{background:var(--laranja)}
+.tq::before{content:"“";position:absolute;top:-.32em;left:.25em;font-family:Georgia,serif;font-size:6rem;line-height:1;color:var(--areia)}
+.tq p{margin:0;font-family:Georgia,serif;font-style:italic;font-size:1.15rem;line-height:1.5}
+.tq footer{display:flex;align-items:center;gap:.8rem}
+.tq footer div{display:flex;flex-direction:column;line-height:1.25}
+.tq footer small{opacity:.8;font-size:.8rem}
+.tq__av{width:44px;height:44px;flex:none;border-radius:50%;background:var(--areia);color:var(--vermelho);display:grid;place-items:center;font-family:"QT Jupiter";font-size:1.3rem}
+.tq__ex{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.22);border-radius:99px;padding:.15em .7em;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.testi__cta{margin-top:4rem}
+
 /* ---------- 10. oráculo ---------- */
 .oracle{padding:14vh 0;background:linear-gradient(180deg,var(--areia),#f3dcd2)}
 .oracle h2{color:var(--cinza)}
@@ -272,6 +307,20 @@ details p{margin:0 0 1.2rem}
 .final__estrela{position:absolute;width:min(240px,28vw);left:4vw;top:8vh}
 .final__estrela2{position:absolute;width:min(200px,24vw);right:5vw;bottom:8vh}
 
+/* ---------- 14. águas de gaia ---------- */
+.gaia{position:relative;padding:14vh 0;color:var(--branca);background:linear-gradient(160deg,#2f6f73 0%,var(--turquesa) 55%,var(--verde) 100%);overflow:hidden}
+.gaia__waves{position:absolute;inset:0;opacity:.14;background:repeating-radial-gradient(circle at 110% 120%,transparent 0 38px,#fff 39px 41px);pointer-events:none}
+.gaia__grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:6vw;align-items:center}
+.gaia__img{border-radius:220px 220px 28px 28px;overflow:hidden;box-shadow:0 14px 0 rgba(0,0,0,.15)}
+.gaia__img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.gaia__title{font-family:"QT Jupiter";font-weight:400;font-size:clamp(2.8rem,7vw,6rem);line-height:.95;margin:.25em 0 .1em;color:var(--areia)}
+.gaia__sub{font-weight:600;font-size:clamp(1.05rem,1.6vw,1.35rem);letter-spacing:.06em;margin:0 0 1.4rem}
+.gaia__list{list-style:none;padding:0;margin:1.4rem 0 2.2rem;display:grid;gap:.6rem}
+.gaia__list li{padding-left:2rem;position:relative}
+.gaia__list li::before{content:"〰";position:absolute;left:0;color:var(--areia)}
+.gaia__btn{background:var(--areia);color:#1f5a5e;box-shadow:0 8px 0 #1f5a5e}
+.gaia__btn:hover{box-shadow:0 5px 0 #1f5a5e}
+
 .footer{background:var(--vinho);color:#f3d6d0;padding:2.4rem 0;font-size:.9rem}
 .footer__grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
 .footer p{margin:.2em 0}
@@ -286,7 +335,10 @@ details p{margin:0 0 1.2rem}
 
 /* ---------- responsivo ---------- */
 @media (max-width:900px){
-  .call__grid,.ocean__grid,.author__grid,.offer__grid{grid-template-columns:1fr}
+  .call__grid,.ocean__grid,.author__grid,.offer__grid,.gaia__grid{grid-template-columns:1fr}
+  .testi__track{grid-template-columns:1fr}
+  .tq:nth-child(2){margin-top:0}
+  .events__grid{grid-template-columns:repeat(2,1fr)}
   .cards{grid-template-columns:1fr 1fr}
   .nav__brand span{display:none}
   .step1__pranchas{opacity:.35}
@@ -353,6 +405,23 @@ details p{margin:0 0 1.2rem}
   .oracle__front{padding:1.1rem;gap:.8rem}
   .oracle__msg{font-size:1.05rem}
   summary{font-size:.98rem}
+  /* eventos: carrossel lateral com snap */
+  .events,.testi,.gaia{padding-block:10vh}
+  .events__head{grid-template-columns:1fr;gap:1rem;margin-bottom:1.6rem}
+  .events__grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-6vw;padding:0 6vw 8px;scrollbar-width:none}
+  .events__grid::-webkit-scrollbar{display:none}
+  .ev,.ev--wide,.ev--tall{flex:0 0 74vw;height:96vw;scroll-snap-align:center}
+  /* depoimentos: carrossel lateral */
+  .testi__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-6vw;padding:24px 6vw 8px;scrollbar-width:none}
+  .testi__track::-webkit-scrollbar{display:none}
+  .tq{flex:0 0 82vw;scroll-snap-align:center}
+  .tq:nth-child(2){margin-top:0}
+  .tq p{font-size:1.05rem}
+  .testi__estrela{width:26vw;right:-4vw;top:2vh}
+  .testi__cta{margin-top:2rem}
+  .testi__cta .btn,.gaia__btn{width:100%;justify-content:center;text-align:center}
+  .gaia__grid{grid-template-columns:1fr;gap:2rem}
+  .gaia__img{max-width:78vw;margin-inline:auto}
 }
 @media (max-width:360px){
   .boxtitle{font-size:1.9rem}

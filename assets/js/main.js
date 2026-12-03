@@ -7,10 +7,18 @@ const CONFIG = {
   whatsapp: "5511995950422", // +55 11 99595-0422
   whatsMsg: "Oi, Bichão! Vim pelo site e quero saber da próxima vivência \u{1F30A}",
   youtube: "https://www.youtube.com/", // TODO: link do canal
+  // Águas de Gaia (aulas de surf só para mulheres). TODO: trocar o número se o Gaia tiver WhatsApp próprio
+  gaiaWhatsapp: "5511995950422",
+  gaiaMsg: "Oi! Vim pelo site e quero saber das aulas de surf do Águas de Gaia \u{1F3C4}‍♀️",
 };
 
 document.querySelectorAll(".js-whats").forEach((a) => {
   a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsMsg)}`;
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+document.querySelectorAll(".js-whats-gaia").forEach((a) => {
+  a.href = `https://wa.me/${CONFIG.gaiaWhatsapp}?text=${encodeURIComponent(CONFIG.gaiaMsg)}`;
   a.target = "_blank";
   a.rel = "noopener";
 });
@@ -94,7 +102,10 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     onUpdate: (s) => {
       const y = s.scroll();
       document.querySelector(".nav").classList.toggle("is-solid", y > window.innerHeight * 1.6);
-      document.querySelector(".whats-float").classList.toggle("is-on", y > window.innerHeight * 2);
+      // some na seção do Águas de Gaia, que tem o próprio botão
+      const gaia = document.querySelector(".gaia").getBoundingClientRect();
+      const inGaia = gaia.top < window.innerHeight * 0.6 && gaia.bottom > 0;
+      document.querySelector(".whats-float").classList.toggle("is-on", y > window.innerHeight * 2 && !inGaia);
       document.querySelector(".hero__scroll").classList.toggle("is-hidden", y > 60);
     },
   });
@@ -225,6 +236,10 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
 
   /* CTA final: logo pulsa ao entrar */
   gsap.from(".final__logo", { scale: 0.3, rotation: -30, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: ".final", start: "top 70%" } });
+
+  /* Águas de Gaia: título sobe como onda, círculos d'água deslizam */
+  gsap.from(".gaia__title, .gaia__sub", { y: 60, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".gaia", start: "top 70%" } });
+  gsap.to(".gaia__waves", { backgroundPosition: "0 -160px", ease: "none", scrollTrigger: { trigger: ".gaia", start: "top bottom", end: "bottom top", scrub: true } });
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }
