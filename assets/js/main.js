@@ -12,8 +12,13 @@ const CONFIG = {
   gaiaMsg: "Oi! Vim pelo site e quero saber das aulas de surf do Águas de Gaia \u{1F3C4}‍♀️",
 };
 
+// cada página pode ter sua mensagem: <body data-whats-msg="clube">
+const WHATS_MSGS = {
+  clube: "Oi, Cris! Vim pelo site e quero entrar no Clube da Bichão do Mar \u{1F30A}",
+};
+const whatsMsg = WHATS_MSGS[document.body.dataset.whatsMsg] || CONFIG.whatsMsg;
 document.querySelectorAll(".js-whats").forEach((a) => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsMsg)}`;
+  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(whatsMsg)}`;
   a.target = "_blank";
   a.rel = "noopener";
 });

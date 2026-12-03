@@ -215,6 +215,9 @@ section{position:relative}
 .author__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:6vw;align-items:center}
 .author__img{position:relative}
 .author__star{position:absolute;width:28%;left:-4%;bottom:0}
+.author__creds{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.45rem}
+.author__creds li{background:var(--areia);color:var(--vinho);border-radius:99px;padding:.35em .9em;font-size:.82rem;font-weight:600}
+.offer__value small{font-family:Prompt,sans-serif;font-size:.3em;margin-left:.2em;opacity:.7}
 .author__links{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
 
 /* ---------- 9b. últimos eventos ---------- */
@@ -239,7 +242,7 @@ section{position:relative}
 .testi__estrela{position:absolute;width:min(180px,22vw);right:3vw;top:6vh;opacity:.9}
 .testi__track{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
 .tq{position:relative;margin:0;border-radius:var(--radius,28px);padding:2.2rem 1.8rem 1.6rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem;color:var(--branca)}
-.tq:nth-child(2){margin-top:28px}
+.tq:nth-child(3n+2){margin-top:28px}
 .tq--red{background:var(--vermelho)}
 .tq--blue{background:var(--azul)}
 .tq--orange{background:var(--laranja)}
@@ -339,7 +342,7 @@ details p{margin:0 0 1.2rem}
 @media (max-width:900px){
   .call__grid,.ocean__grid,.author__grid,.offer__grid,.gaia__grid{grid-template-columns:1fr}
   .testi__track{grid-template-columns:1fr}
-  .tq:nth-child(2){margin-top:0}
+  .tq:nth-child(3n+2){margin-top:0}
   .events__grid{grid-template-columns:repeat(2,1fr)}
   .cards{grid-template-columns:1fr 1fr}
   .nav__brand span{display:none}
@@ -417,7 +420,7 @@ details p{margin:0 0 1.2rem}
   .testi__track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-6vw;padding:24px 6vw 8px;scrollbar-width:none}
   .testi__track::-webkit-scrollbar{display:none}
   .tq{flex:0 0 82vw;scroll-snap-align:center}
-  .tq:nth-child(2){margin-top:0}
+  .tq:nth-child(3n+2){margin-top:0}
   .tq p{font-size:1.05rem}
   .testi__estrela{width:26vw;right:-4vw;top:2vh}
   .testi__cta{margin-top:2rem}
