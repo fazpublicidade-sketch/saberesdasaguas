@@ -1,0 +1,5 @@
+.git
+.env*
+*.txt
+Cris_dados*
+scripts
