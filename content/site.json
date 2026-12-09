@@ -1,0 +1,222 @@
+{
+  "settings": {
+    "title": "Clube da Bichão do Mar · Centro de Saberes das Águas",
+    "description": "Um clube de mulheres para mexer o Corpo Oceânico: aulas ao vivo toda sexta, práticas gravadas e um acervo de Registros Akáshicos das Deusas para silenciar a mente tagarela e liberar padrões pelo corpo.",
+    "navCta": "Entrar no clube",
+    "floatCta": "Quero entrar no clube",
+    "checkoutUrl": "",
+    "whatsapp": "5511995950422",
+    "whatsMsg": "Oi, Cris! Vim pelo site e quero entrar no Clube da Bichão do Mar 🌊",
+    "gaiaWhatsapp": "5511995950422",
+    "gaiaMsg": "Oi! Vim pelo site e quero saber das aulas de surf do Águas de Gaia 🏄‍♀️",
+    "instagram": "https://www.instagram.com/abichaodomar/",
+    "youtube": "https://www.youtube.com/",
+    "footerName": "Centro de Saberes das Águas · Cristiane Brosso",
+    "footerCopy": "© 2026 Centro de Saberes das Águas · saberesdasaguas.com.br"
+  },
+  "blocks": [
+    {
+      "id": "hero", "type": "hero", "name": "Capa",
+      "tag": "Clube da Bichão do Mar",
+      "eyebrow": "Um clube de mulheres · Corpo Oceânico",
+      "title": "Volte\npro seu\ncorpo."
+    },
+    {
+      "id": "faixa", "type": "marquee", "name": "Faixa que corre",
+      "items": ["Clube da Bichão do Mar", "Silencie a mente tagarela", "Corpo Oceânico", "Toda sexta, ao vivo"]
+    },
+    {
+      "id": "pain", "type": "pain", "name": "A dor (texto que acende)",
+      "eyebrow": "Talvez você conheça essa sensação",
+      "text": "A mente não desliga. Você já entendeu tudo na teoria, já conversou, já leu, já tentou — e mesmo assim cai nas mesmas histórias. O corpo tenso, a energia pesada do dia, e a correria engolindo cada tentativa de cuidar de si. Porque a memória não mora só na cabeça: ela fica guardada no corpo."
+    },
+    {
+      "id": "chamado", "type": "call", "name": "O corpo é o caminho",
+      "eyebrow": "Existe outra porta de entrada",
+      "boxes": ["o corpo", "é o", "caminho"],
+      "lead": "O **Clube da Bichão do Mar** é um clube de mulheres onde mexemos o nosso **Corpo Oceânico** em prol da saúde física, mental e espiritual.",
+      "text": "Com movimento, respiração e visualização, você aprende a usar o próprio corpo como ferramenta de regulação, limpeza e reconexão — sem precisar depender só da mente para resolver tudo."
+    },
+    {
+      "id": "poderes", "type": "powers", "name": "O que você conquista (rolagem lateral)",
+      "eyebrow": "O que você conquista no clube",
+      "title": "Leveza no corpo, na mente e no campo sutil.",
+      "items": [
+        { "title": "Alívio físico e mental", "text": "Práticas somáticas para desacelerar a mente tagarela, sair do estado de tensão e trazer leveza para o sistema nervoso." },
+        { "title": "Limpeza emocional", "text": "Liberar emoções acumuladas e quebrar padrões repetitivos através do movimento, da respiração e da visualização." },
+        { "title": "Renovação espiritual", "text": "Uma limpeza profunda no campo sutil, como um passe espiritual, e acesso aos registros akáshicos das deusas para despertar intuição, potência e nitidez de caminho." }
+      ],
+      "quote": "“Cuidar de si é cuidar da natureza.”",
+      "quoteAuthor": "— aluna do Corpo Oceânico"
+    },
+    {
+      "id": "vivencia", "type": "club", "name": "Chão, chão, chão (como funciona)",
+      "pill": "Toda sexta · 7h às 8h · ao vivo",
+      "kickerBefore": "Não deixe mais que suas emoções te paralisem.",
+      "boxes": ["chão, chão,", "chão!", "vem com a bichão"],
+      "kickerAfter": "Que vai ser pura libertação!",
+      "lead": "**Como funciona o clube:** um encontro ao vivo por semana, que fica gravado, mais um acervo com dezenas de práticas para você fazer quando sentir — do mergulho de 1 hora à pílula rapidinha no meio do dia.",
+      "items": [
+        { "icon": "🌊", "title": "Encontros ao vivo", "text": "O pulso do clube: toda sexta movemos o Corpo Oceânico e fazemos limpeza emocional e energética em grupo. Tudo fica gravado." },
+        { "icon": "🐚", "title": "Registros Akáshicos das Deusas", "text": "Dezenas de práticas de 1h com arquétipos como Mãe Maria, Maria Madalena, Oxum, Iemanjá, Kali e Hécate." },
+        { "icon": "✦", "title": "Conexão com a alma", "text": "Vivências de 1h para o mergulho interno, a limpeza do subconsciente e estados de abundância, gratidão e presença." },
+        { "icon": "💧", "title": "Pílulas para o dia a dia", "text": "Práticas curtas e integradoras para desacelerar a mente, regular o corpo e manter o alinhamento na rotina corrida." }
+      ],
+      "ctaLabel": "Quero entrar no clube →",
+      "ctaNote": "Assinatura mensal · 7 dias de garantia"
+    },
+    {
+      "id": "mergulho", "type": "dive", "name": "O mergulho (animação)",
+      "line1": "Quando o corpo solta as primeiras armaduras…",
+      "line2": "…a gente desce um pouco mais.",
+      "pill": "O método por trás do clube",
+      "title": "corpo oceânico"
+    },
+    {
+      "id": "corpo-oceanico", "type": "ocean", "name": "Corpo Oceânico (diferenciais)",
+      "sub": "O corpo como porta de entrada — e não só a mente.",
+      "paragraphs": [
+        "Diferente de abordagens que tentam resolver tudo na fala ou na análise racional, o **Corpo Oceânico** libera tensões e padrões direto na memória corporal e no subconsciente, unindo regulação do sistema nervoso a limpeza emocional e espiritual.",
+        "Sem exigir flexibilidade, condicionamento ou coreografia: até quem tem restrição de movimento vive todo o processo por micro-movimentos, respiração, intenção e visualização."
+      ],
+      "ctaLabel": "Quero entrar no clube →",
+      "items": [
+        { "title": "O corpo como porta de entrada", "text": "Movimento, respiração e visualização liberam o que ficou guardado no corpo e no subconsciente." },
+        { "title": "Somático + espiritual, integrados", "text": "Regulação do sistema nervoso com limpeza energética e acesso aos registros akáshicos das deusas." },
+        { "title": "Inclusão pelo movimento sutil", "text": "Sem performance: o processo inteiro pode acontecer em movimentos extremamente sutis." },
+        { "title": "Condução viva, sem receita", "text": "Intuitiva, sensorial e adaptada ao campo do grupo, num espaço feminino constante." }
+      ]
+    },
+    {
+      "id": "pra-quem", "type": "forwho", "name": "Para quem é",
+      "eyebrow": "Se reconheceu?",
+      "title": "O clube é pra você que…",
+      "items": [
+        "vive no automático, com a mente agitada e o corpo tenso, e precisa de um espaço regular para desacelerar;",
+        "já tentou resolver tudo na cabeça ou na conversa e quer trabalhar emoções e padrões antigos pelo corpo e pelo campo sutil;",
+        "tem restrição de movimento ou não pode fazer exercícios intensos — aqui tudo pode acontecer em micro-movimentos;",
+        "sente o chamado da limpeza energética, dos arquétipos femininos e de uma tribo de mulheres para sustentar o próprio processo."
+      ],
+      "notText": "**Não é pra você** se procura treino intenso, coreografia ou performance. Aqui ninguém dá nota.",
+      "ctaLabel": "Sou eu! Quero entrar →"
+    },
+    {
+      "id": "quem", "type": "author", "name": "Quem conduz (Cristiane)",
+      "eyebrow": "Quem conduz",
+      "title": "Cristiane Brosso",
+      "lead": "Criadora do Corpo Oceânico e do Clube da Bichão do Mar.",
+      "paragraphs": [
+        "Formada pela USP, atuou por 10 anos como engenheira e gestora ambiental cuidando dos recursos hídricos e fundou o projeto socioambiental **Águas de Gaia**, que já levou mais de 7 mil mulheres para o oceano.",
+        "O Corpo Oceânico nasceu da própria travessia: depois de um luto profundo e de uma depressão pós-parto, foram as práticas somáticas e energéticas que a trouxeram de volta ao chão e ao próprio corpo. Hoje facilita vivências presenciais, como em unidades do Sesc, e encontros online."
+      ],
+      "creds": [
+        "Vinyasa Flow & Hatha Yoga",
+        "Chi Kung Terapêutico",
+        "Somatic Experiencing (Associação Brasileira do Trauma)",
+        "2 anos de seva em DanzaMedicina",
+        "Coaching Integral Sistêmico",
+        "Educação Física (fisiologia do movimento)",
+        "Extensão em Sumak Kawsay (UnB)"
+      ]
+    },
+    {
+      "id": "eventos", "type": "events", "name": "Últimos eventos (fotos)",
+      "eyebrow": "Confira nossos últimos eventos",
+      "boxes": ["o cardume", "na areia"],
+      "intro": "Vivências presenciais, como em unidades do Sesc, rodas de mulheres e encontros online. Um pouco do que já aconteceu por aqui.",
+      "items": [
+        { "title": "Vivência na praia", "text": "roda de encontro" },
+        { "title": "Escuta da concha", "text": "percepção corporal" },
+        { "title": "Espelho d’água", "text": "autoimagem" },
+        { "title": "Magia do Mar", "text": "pé na areia" },
+        { "title": "Lua cheia", "text": "surf terapêutico" }
+      ],
+      "moreLabel": "Ver mais no Instagram @abichaodomar"
+    },
+    {
+      "id": "depoimentos", "type": "testimonials", "name": "Depoimentos",
+      "eyebrow": "Depoimentos",
+      "title": "O que dizem as mulheres\nque já mergulharam",
+      "items": [
+        { "text": "“Saí muito mais leve e aterrada — mas não um aterramento duro, e sim aquele aterramento vivo de sentir ‘eu ocupo este corpo’.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" },
+        { "text": "“Hoje eu me senti uma verdadeira ‘dançarina das águas’, dançando livremente na minha varanda, sem ligar para mais nada.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" },
+        { "text": "“Estou reaprendendo quem eu sou, assumindo mais a minha verdade e, principalmente, aprendendo a receber.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" },
+        { "text": "“Eu estava em negação da raiva que vinha sentindo, e na vivência esse fogo transmutou em lágrimas calmas, uma emoção fluida que simplesmente escoou.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" },
+        { "text": "“Hoje, quando faço a prática inteira, saio ao mesmo tempo relaxada e energizada, com uma sensação muito gostosa de presença e vitalidade.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" },
+        { "text": "“Impressionante como essa prática me revitaliza! Movimenta tudinho aqui dentro, no visível e no invisível.”", "name": "Aluna do Corpo Oceânico", "detail": "prática online" }
+      ],
+      "ctaLabel": "Quero viver isso também"
+    },
+    {
+      "id": "oraculo", "type": "oracle", "name": "Oráculo (cartas)",
+      "pill": "Oráculo oceânico · pausa sensorial",
+      "title": "Sintonia das Águas",
+      "intro": "Feche os olhos, respire fundo e tire uma carta do mar. Receba um recado da Bichão e uma prática de 30 segundos para o seu corpo agora.",
+      "buttonLabel": "↻ Tirar uma carta do mar",
+      "items": [
+        { "title": "A voz da concha", "text": "O mar não pede licença para fazer barulho. Que verdade sua está pedindo passagem na sua garganta hoje?", "practice": "Solte os ombros, abra a boca num bocejo bem exagerado e emita um som grave enquanto balança suavemente o quadril." },
+        { "title": "Maré baixa", "text": "Nem todo dia é onda grande. Descansar também é mar. O que você pode soltar hoje?", "practice": "Deite-se, coloque as mãos no ventre e deixe a barriga encher e esvaziar como maré, por dez respirações." },
+        { "title": "O rebolado manifesta", "text": "O quadril guarda tudo que a boca não disse. Deixa ele contar a história.", "practice": "Em pé, joelhos soltos: desenhe oito círculos lentos com o quadril para cada lado. Sorria se der vontade." },
+        { "title": "Estrela-do-mar", "text": "Ela perde um braço e faz outro. Você também se regenera — mais do que imagina.", "practice": "Abra braços e pernas como uma estrela, espreguice cada ponta do corpo e solte o ar com um “aaah” bem alto." },
+        { "title": "Gargalhada de sereia", "text": "Rir de si mesma é um dos feitiços mais poderosos da Bichão. Onde você anda séria demais?", "practice": "Force uma risada boba por 30 segundos. Em pouco tempo ela vira verdadeira — o corpo não sabe a diferença." },
+        { "title": "Água que contorna", "text": "A água não briga com a pedra: ela dança em volta. Qual pedra você pode contornar hoje?", "practice": "Mova os braços como algas no fundo do mar, bem devagar, deixando o pescoço e a coluna ondularem junto." },
+        { "title": "Chão, chão, chão!", "text": "Quando a cabeça acelera, a resposta está nos pés.", "practice": "Tire os sapatos, sinta o chão e dê pequenos pulinhos soltando o corpo todo, como quem sacode a areia." },
+        { "title": "Baleia cantora", "text": "Seu canto atravessa oceanos. Não precisa ser afinado, precisa ser seu.", "practice": "Feche os olhos e cantarole um “mmmm” grave sentindo a vibração no peito. Sobe o tom devagar até a cabeça." }
+      ]
+    },
+    {
+      "id": "oferta", "type": "offer", "name": "Oferta e preço",
+      "eyebrow": "Sua vaga no cardume",
+      "boxes": ["clube da", "bichão do mar"],
+      "listTitle": "O que você recebe",
+      "items": [
+        "Encontro ao vivo toda sexta, das 7h às 8h, que fica gravado",
+        "Biblioteca de Registros Akáshicos das Deusas e Santas (aulas de 1h)",
+        "Práticas profundas de conexão com a alma (aulas de 1h)",
+        "Pílulas integradoras: práticas rápidas para o dia a dia",
+        "**Bônus:** leitura do Oráculo de Kuan Yin",
+        "**Bônus:** grupo exclusivo das assinantes no WhatsApp"
+      ],
+      "tag": "assinatura mensal",
+      "note": "Acesso a todo o acervo enquanto a assinatura estiver ativa",
+      "priceLabel": "Investimento",
+      "price": "150",
+      "priceSuffix": "/mês",
+      "terms": "7 dias de garantia: se sentir que não é pra você, é só pedir o reembolso.",
+      "ctaLabel": "Quero entrar no clube",
+      "scarcity": "Próximo encontro ao vivo: sexta, 7h"
+    },
+    {
+      "id": "duvidas", "type": "faq", "name": "Perguntas frequentes",
+      "title": "Dúvidas que chegam com a maré",
+      "items": [
+        { "title": "Quando são os encontros ao vivo?", "text": "Toda sexta-feira, das 7h às 8h. Todos ficam gravados e entram no acervo, então você pode assistir quando quiser." },
+        { "title": "Preciso ter flexibilidade ou preparo físico?", "text": "Não. O clube não exige flexibilidade, condicionamento ou coreografia. Cada mulher participa no próprio ritmo." },
+        { "title": "Tenho restrição de movimento. Posso participar?", "text": "Pode. Todo o processo pode acontecer por movimentação extremamente sutil: micro-movimentos, respiração, intenção e visualização." },
+        { "title": "Como funciona a assinatura?", "text": "É uma assinatura mensal com acesso à área de membros enquanto ela estiver ativa: os encontros ao vivo, o acervo completo de aulas e os bônus." },
+        { "title": "E se eu sentir que não é pra mim?", "text": "Você tem 7 dias de garantia. Se não fizer sentido, é só pedir o reembolso." },
+        { "title": "O que são os Registros Akáshicos das Deusas?", "text": "São práticas gravadas de 1 hora para limpeza espiritual profunda e conexão com arquétipos femininos sagrados, como Mãe Maria, Maria Madalena, Oxum, Iemanjá, Kali e Hécate." }
+      ]
+    },
+    {
+      "id": "vem", "type": "final", "name": "Chamado final",
+      "title": "O mar está chamando.\nEntra no clube.",
+      "text": "Um espaço seguro, leve e abundante para voltar ao corpo, silenciar o excesso mental e recuperar vitalidade e nitidez. Toda semana, com você.",
+      "ctaLabel": "Quero entrar no Clube da Bichão",
+      "small": "Assinatura mensal · 7 dias de garantia"
+    },
+    {
+      "id": "aguas-de-gaia", "type": "gaia", "name": "Águas de Gaia",
+      "pill": "Conheça também",
+      "title": "Águas de Gaia",
+      "sub": "Aulas de surf só para mulheres · mais de 7 mil mulheres já levadas ao oceano",
+      "text": "Se a Bichão abriu a porta e você quer seguir no mar, o Águas de Gaia é o próximo passo: aulas de surf num ambiente só de mulheres, para aprender a ler o mar, remar e ficar de pé na prancha com segurança e no seu ritmo.",
+      "items": [
+        "Turmas só de mulheres",
+        "Do primeiro contato com a prancha à primeira onda",
+        "Ambiente seguro, acolhedor e sem julgamento"
+      ],
+      "ctaLabel": "Quero aula de surf no Águas de Gaia"
+    }
+  ]
+}

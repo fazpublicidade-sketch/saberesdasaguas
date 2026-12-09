@@ -2,50 +2,28 @@
    A Bichão do Mar · animações de scroll
    ========================================================== */
 
-/* ---- CONFIGURAÇÃO: preencha com os dados reais ---- */
-const CONFIG = {
-  whatsapp: "5511995950422", // +55 11 99595-0422
-  whatsMsg: "Oi, Bichão! Vim pelo site e quero saber da próxima vivência \u{1F30A}",
-  youtube: "https://www.youtube.com/", // TODO: link do canal
-  // Águas de Gaia (aulas de surf só para mulheres). TODO: trocar o número se o Gaia tiver WhatsApp próprio
-  gaiaWhatsapp: "5511995950422",
-  gaiaMsg: "Oi! Vim pelo site e quero saber das aulas de surf do Águas de Gaia \u{1F3C4}‍♀️",
-};
+/* ---- CONFIGURAÇÃO: vem do painel (content/site.json → window.SITE) ---- */
+const SITE = window.SITE || {};
+const waLink = (num, msg) => `https://wa.me/${num || ""}?text=${encodeURIComponent(msg || "")}`;
+const setLink = (a, href) => { a.href = href; a.target = "_blank"; a.rel = "noopener"; };
+const $ = (q) => document.querySelector(q);
 
-// cada página pode ter sua mensagem: <body data-whats-msg="clube">
-const WHATS_MSGS = {
-  clube: "Oi, Cris! Vim pelo site e quero entrar no Clube da Bichão do Mar \u{1F30A}",
-};
-const whatsMsg = WHATS_MSGS[document.body.dataset.whatsMsg] || CONFIG.whatsMsg;
-document.querySelectorAll(".js-whats").forEach((a) => {
-  a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(whatsMsg)}`;
-  a.target = "_blank";
-  a.rel = "noopener";
+document.querySelectorAll(".js-whats").forEach((a) => setLink(a, waLink(SITE.whatsapp, SITE.whatsMsg)));
+document.querySelectorAll(".js-whats-gaia").forEach((a) => setLink(a, waLink(SITE.gaiaWhatsapp, SITE.gaiaMsg)));
+/* botões de compra: checkout se houver, senão WhatsApp */
+document.querySelectorAll(".js-cta").forEach((a) => {
+  setLink(a, SITE.checkoutUrl ? SITE.checkoutUrl : waLink(SITE.whatsapp, SITE.whatsMsg));
 });
-document.querySelectorAll(".js-whats-gaia").forEach((a) => {
-  a.href = `https://wa.me/${CONFIG.gaiaWhatsapp}?text=${encodeURIComponent(CONFIG.gaiaMsg)}`;
-  a.target = "_blank";
-  a.rel = "noopener";
-});
-document.querySelectorAll(".js-youtube").forEach((a) => (a.href = CONFIG.youtube));
 
 /* ---- Oráculo (funciona mesmo sem GSAP) ---- */
-const CARDS = [
-  { t: "A voz da concha", m: "O mar não pede licença para fazer barulho. Que verdade sua está pedindo passagem na sua garganta hoje?", p: "Solte os ombros, abra a boca num bocejo bem exagerado e emita um som grave enquanto balança suavemente o quadril." },
-  { t: "Maré baixa", m: "Nem todo dia é onda grande. Descansar também é mar. O que você pode soltar hoje?", p: "Deite-se, coloque as mãos no ventre e deixe a barriga encher e esvaziar como maré, por dez respirações." },
-  { t: "O rebolado manifesta", m: "O quadril guarda tudo que a boca não disse. Deixa ele contar a história.", p: "Em pé, joelhos soltos: desenhe oito círculos lentos com o quadril para cada lado. Sorria se der vontade." },
-  { t: "Estrela-do-mar", m: "Ela perde um braço e faz outro. Você também se regenera — mais do que imagina.", p: "Abra braços e pernas como uma estrela, espreguice cada ponta do corpo e solte o ar com um “aaah” bem alto." },
-  { t: "Gargalhada de sereia", m: "Rir de si mesma é um dos feitiços mais poderosos da Bichão. Onde você anda séria demais?", p: "Force uma risada boba por 30 segundos. Em pouco tempo ela vira verdadeira — o corpo não sabe a diferença." },
-  { t: "Água que contorna", m: "A água não briga com a pedra: ela dança em volta. Qual pedra você pode contornar hoje?", p: "Mova os braços como algas no fundo do mar, bem devagar, deixando o pescoço e a coluna ondularem junto." },
-  { t: "Chão, chão, chão!", m: "Quando a cabeça acelera, a resposta está nos pés.", p: "Tire os sapatos, sinta o chão e dê pequenos pulinhos soltando o corpo todo, como quem sacode a areia." },
-  { t: "Baleia cantora", m: "Seu canto atravessa oceanos. Não precisa ser afinado, precisa ser seu.", p: "Feche os olhos e cantarole um “mmmm” grave sentindo a vibração no peito. Sobe o tom devagar até a cabeça." },
-];
-const card = document.querySelector(".oracle__card");
-const btn = document.querySelector(".oracle__btn");
+const CARDS = SITE.cards || [];
+const card = $(".oracle__card");
+const btn = $(".oracle__btn");
 let last = -1;
 function drawCard() {
+  if (!CARDS.length) return;
   let i;
-  do { i = Math.floor(Math.random() * CARDS.length); } while (i === last);
+  do { i = Math.floor(Math.random() * CARDS.length); } while (i === last && CARDS.length > 1);
   last = i;
   const fill = () => {
     card.querySelector(".oracle__title").textContent = CARDS[i].t;
@@ -57,12 +35,11 @@ function drawCard() {
     setTimeout(() => { fill(); card.classList.add("is-open"); }, 650);
   } else { fill(); card.classList.add("is-open"); }
 }
-card.addEventListener("click", drawCard);
-btn.addEventListener("click", drawCard);
+if (card) { card.addEventListener("click", drawCard); btn?.addEventListener("click", drawCard); }
 
 /* ---- bolhas do mergulho ---- */
-const bubbles = document.querySelector(".dive__bubbles");
-for (let i = 0; i < 26; i++) {
+const bubbles = $(".dive__bubbles");
+for (let i = 0; bubbles && i < 26; i++) {
   const b = document.createElement("i");
   const s = 4 + Math.random() * 16;
   Object.assign(b.style, { width: s + "px", height: s + "px", left: Math.random() * 100 + "%", animationDuration: 6 + Math.random() * 10 + "s", animationDelay: -Math.random() * 16 + "s" });
@@ -106,16 +83,17 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     start: "top -80",
     onUpdate: (s) => {
       const y = s.scroll();
-      document.querySelector(".nav").classList.toggle("is-solid", y > window.innerHeight * 1.6);
+      $(".nav")?.classList.toggle("is-solid", y > window.innerHeight * 1.6);
       // some na seção do Águas de Gaia, que tem o próprio botão
-      const gaia = document.querySelector(".gaia").getBoundingClientRect();
-      const inGaia = gaia.top < window.innerHeight * 0.6 && gaia.bottom > 0;
-      document.querySelector(".whats-float").classList.toggle("is-on", y > window.innerHeight * 2 && !inGaia);
-      document.querySelector(".hero__scroll").classList.toggle("is-hidden", y > 60);
+      const g = $(".gaia")?.getBoundingClientRect();
+      const inGaia = g ? g.top < window.innerHeight * 0.6 && g.bottom > 0 : false;
+      $(".whats-float")?.classList.toggle("is-on", y > window.innerHeight * 2 && !inGaia);
+      $(".hero__scroll")?.classList.toggle("is-hidden", y > 60);
     },
   });
 
-  /* ---------- HERO: entrada da colagem ---------- */
+  if ($('.hero')) {
+/* ---------- HERO: entrada da colagem ---------- */
   const L = (n) => `[data-l="${n}"]`;
   const intro = gsap.timeline({ defaults: { ease: "back.out(1.6)", duration: 1 } });
   intro
@@ -166,18 +144,26 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     .to(".hero__reveal", { opacity: 1, duration: 0.3 }, 0.7)
     .from(".hero__reveal h2", { scale: 0.7, duration: 0.3 }, 0.7);
 
-  /* ---------- DOR: palavras acendem ---------- */
+  }
+
+  if ($('.pain')) {
+/* ---------- DOR: palavras acendem ---------- */
   gsap.to(".pain__text .w", {
     opacity: 1, stagger: 0.1, ease: "none",
     /* começa a acender quando a seção ainda está entrando, termina antes de soltar */
     scrollTrigger: { trigger: ".pain", start: "top 65%", end: "bottom 140%", scrub: true },
   });
 
-  /* ---------- CHAMADO: a sereia nada pela tela ---------- */
+  }
+
+  if ($('.call')) {
+/* ---------- CHAMADO: a sereia nada pela tela ---------- */
   gsap.to(".call__mermaid", {
     x: "150vw", y: 120, rotation: 8, ease: "none",
     scrollTrigger: { trigger: ".call", start: "top bottom", end: "bottom top", scrub: 1 },
   });
+
+  }
 
   /* caixas de título entram uma a uma */
   gsap.utils.toArray(".boxtitle").forEach((bt) => {
@@ -187,7 +173,8 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     });
   });
 
-  /* ---------- PODERES: scroll horizontal ---------- */
+  if ($('.powers')) {
+/* ---------- PODERES: scroll horizontal ---------- */
   const mm = gsap.matchMedia();
   mm.add("(min-width: 701px)", () => { /* no celular os cards ficam empilhados */
     const track = document.querySelector(".powers__track");
@@ -204,7 +191,10 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     );
   });
 
-  /* ---------- MERGULHO ---------- */
+  }
+
+  if ($('.dive')) {
+/* ---------- MERGULHO ---------- */
   const depthEl = document.querySelector(".dive__depth");
   const diveTl = gsap.timeline({
     defaults: { ease: "none" },
@@ -227,6 +217,8 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     .to(".dive__baleia", { top: "-70%", duration: 0.6 }, 0.45)
     .fromTo(lines[2], { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.12 }, 0.72);
 
+  }
+
   /* ---------- reveals genéricos ---------- */
   gsap.utils.toArray(".reveal").forEach((el) => {
     gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
@@ -239,12 +231,18 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
     gsap.to(el, { yPercent: parseFloat(el.dataset.speed) * 200, ease: "none", scrollTrigger: { trigger: el.closest("section"), start: "top bottom", end: "bottom top", scrub: true } });
   });
 
-  /* CTA final: logo pulsa ao entrar */
+  if ($('.final')) {
+/* CTA final: logo pulsa ao entrar */
   gsap.from(".final__logo", { scale: 0.3, rotation: -30, opacity: 0, duration: 1.2, ease: "elastic.out(1,.6)", scrollTrigger: { trigger: ".final", start: "top 70%" } });
 
-  /* Águas de Gaia: título sobe como onda, círculos d'água deslizam */
+  }
+
+  if ($('.gaia')) {
+/* Águas de Gaia: título sobe como onda, círculos d'água deslizam */
   gsap.from(".gaia__title, .gaia__sub", { y: 60, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", scrollTrigger: { trigger: ".gaia", start: "top 70%" } });
   gsap.to(".gaia__waves", { backgroundPosition: "0 -160px", ease: "none", scrollTrigger: { trigger: ".gaia", start: "top bottom", end: "bottom top", scrub: true } });
+
+  }
 
   window.addEventListener("load", () => ScrollTrigger.refresh());
 }

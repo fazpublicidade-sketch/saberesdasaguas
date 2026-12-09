@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Centro de Saberes das Águas</title>
+<link rel="icon" href="/assets/img/simbolo.webp">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+<!-- login -->
+<section class="login" id="login">
+  <form class="login__box" id="loginForm">
+    <img src="/assets/img/logo-concha.webp" alt="A Bichão do Mar">
+    <h1>Painel do site</h1>
+    <label>Senha<input type="password" id="pw" autocomplete="current-password" required></label>
+    <button class="b b--red" type="submit">Entrar</button>
+    <p class="login__err" id="loginErr" role="alert"></p>
+  </form>
+</section>
+
+<!-- painel -->
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="top__brand"><img src="/assets/img/simbolo.webp" alt=""><strong>Painel do site</strong></div>
+    <span class="top__status" id="status" role="status"></span>
+    <a class="b b--ghost" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+    <button class="b b--red" id="saveBtn" type="button" disabled>Salvar alterações</button>
+  </header>
+
+  <aside class="side">
+    <button class="side__item side__item--cfg" data-sel="settings" type="button">⚙ Links, WhatsApp e checkout</button>
+    <p class="side__label">Blocos do site, na ordem</p>
+    <ol class="side__list" id="blockList"></ol>
+    <button class="b b--blue b--block" id="addBtn" type="button">+ Incluir bloco de texto</button>
+    <p class="side__hint">O bloco novo entra logo depois do bloco selecionado.</p>
+  </aside>
+
+  <main class="editor" id="editor"></main>
+</div>
+
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>

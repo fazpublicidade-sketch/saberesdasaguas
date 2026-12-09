@@ -437,3 +437,17 @@ details p{margin:0 0 1.2rem}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ---------- bloco de texto criado pelo painel ---------- */
+.tblock{padding:12vh 0;position:relative;overflow:hidden}
+.tblock--areia{background:var(--areia)}
+.tblock--branca{background:var(--branca)}
+.tblock--vermelho{background:var(--vermelho);color:var(--branca)}
+.tblock--azul{background:var(--azul);color:var(--branca)}
+.tblock--verde{background:linear-gradient(160deg,#2f6f73,var(--turquesa));color:var(--branca)}
+.tblock__title{font-size:clamp(2rem,4.4vw,3.4rem);margin:.15em 0 .5em}
+.tblock--vermelho .tblock__title,.tblock--azul .tblock__title,.tblock--verde .tblock__title{color:var(--areia)!important}
+.tblock--vermelho .eyebrow,.tblock--azul .eyebrow,.tblock--verde .eyebrow{color:var(--areia)}
+.tblock__text{font-size:1.1rem;max-width:60ch;margin:0 auto 2rem}
+.tblock--vermelho .btn{background:var(--branca);color:var(--vermelho)}
+@media (max-width:700px){.tblock{padding:9vh 0}.tblock .btn{width:100%;justify-content:center}}
