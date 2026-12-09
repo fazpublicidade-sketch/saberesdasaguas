@@ -29,13 +29,20 @@ function markDirty() { dirty = true; $("#saveBtn").disabled = false; status("Alt
 window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
 /* ---------- login ---------- */
+$("#pwEye").addEventListener("click", () => {
+  const show = $("#pw").type === "password";
+  $("#pw").type = show ? "text" : "password";
+  $("#pwEye").setAttribute("aria-pressed", String(show));
+  $("#pwEye").setAttribute("aria-label", show ? "Esconder senha" : "Mostrar senha");
+  $("#pw").focus();
+});
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("#loginErr").textContent = "";
   try {
     const j = await api("/api/login", { method: "POST", body: JSON.stringify({ password: $("#pw").value }) });
     token = j.token; sessionStorage.setItem("painel-token", token);
-    $("#pw").value = "";
+    $("#pw").value = ""; $("#pw").type = "password"; $("#pwEye").setAttribute("aria-pressed", "false");
     await load();
   } catch (err) { $("#loginErr").textContent = err.message; }
 });
