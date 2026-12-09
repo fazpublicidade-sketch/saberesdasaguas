@@ -38,13 +38,19 @@ $("#pwEye").addEventListener("click", () => {
 });
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  $("#loginErr").textContent = "";
+  $("#loginErr").textContent = ""; $("#loginErr").classList.remove("is-info");
   try {
     const j = await api("/api/login", { method: "POST", body: JSON.stringify({ password: $("#pw").value }) });
     token = j.token; sessionStorage.setItem("painel-token", token);
     $("#pw").value = ""; $("#pw").type = "password"; $("#pwEye").setAttribute("aria-pressed", "false");
     await load();
   } catch (err) { $("#loginErr").textContent = err.message; }
+});
+$("#logoutBtn").addEventListener("click", () => {
+  if (dirty && !confirm("Você tem alterações não salvas. Sair mesmo assim?")) return;
+  dirty = false; data = null;
+  logout("Você saiu do painel.");
+  $("#loginErr").classList.add("is-info");
 });
 function logout(msg) {
   token = ""; sessionStorage.removeItem("painel-token");
