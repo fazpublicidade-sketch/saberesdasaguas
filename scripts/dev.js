@@ -12,6 +12,7 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://x");
   let p = url.pathname;
   if (p === "/") p = "/api/page";
+  if (p.startsWith("/media/")) { req.query = { name: p.slice(7) }; p = "/api/media"; }
   if (p.startsWith("/api/")) {
     let body = "";
     for await (const c of req) body += c;

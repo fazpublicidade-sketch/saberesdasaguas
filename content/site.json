@@ -52,26 +52,30 @@
         "caminho"
       ],
       "lead": "O **Clube da Bichão do Mar** é um clube de mulheres onde mexemos o nosso **Corpo Oceânico** em prol da saúde física, mental e espiritual.",
-      "text": "Com movimento, respiração e visualização, você aprende a usar o próprio corpo como ferramenta de regulação, limpeza e reconexão — sem precisar depender só da mente para resolver tudo."
+      "text": "Com movimento, respiração e visualização, você aprende a usar o próprio corpo como ferramenta de regulação, limpeza e reconexão — sem precisar depender só da mente para resolver tudo.",
+      "image": "assets/img/bichao-2.webp"
     },
     {
       "id": "poderes",
       "type": "powers",
-      "name": "O que você conquista (rolagem lateral)",
+      "name": "O que você conquista (cartões)",
       "eyebrow": "O que você conquista no clube",
       "title": "Leveza no corpo, na mente e no campo sutil.",
       "items": [
         {
           "title": "Alívio físico e mental",
-          "text": "Práticas somáticas para desacelerar a mente tagarela, sair do estado de tensão e trazer leveza para o sistema nervoso."
+          "text": "Práticas somáticas para desacelerar a mente tagarela, sair do estado de tensão e trazer leveza para o sistema nervoso.",
+          "image": "assets/img/bichao-3.webp"
         },
         {
           "title": "Limpeza emocional",
-          "text": "Liberar emoções acumuladas e quebrar padrões repetitivos através do movimento, da respiração e da visualização."
+          "text": "Liberar emoções acumuladas e quebrar padrões repetitivos através do movimento, da respiração e da visualização.",
+          "image": "assets/img/bichao-4.webp"
         },
         {
           "title": "Renovação espiritual",
-          "text": "Uma limpeza profunda no campo sutil, como um passe espiritual, e acesso aos registros akáshicos das deusas para despertar intuição, potência e nitidez de caminho."
+          "text": "Uma limpeza profunda no campo sutil, como um passe espiritual, e acesso aos registros akáshicos das deusas para despertar intuição, potência e nitidez de caminho.",
+          "image": "assets/img/bichao-2.webp"
         }
       ],
       "quote": "“Cuidar de si é cuidar da natureza.”",
@@ -187,7 +191,8 @@
         "Coaching Integral Sistêmico",
         "Educação Física (fisiologia do movimento)",
         "Extensão em Sumak Kawsay (UnB)"
-      ]
+      ],
+      "image": "assets/img/bichao-1.webp"
     },
     {
       "id": "eventos",
@@ -202,23 +207,28 @@
       "items": [
         {
           "title": "Vivência na praia",
-          "text": "roda de encontro"
+          "text": "roda de encontro",
+          "image": "assets/img/evento-1.webp"
         },
         {
           "title": "Escuta da concha",
-          "text": "percepção corporal"
+          "text": "percepção corporal",
+          "image": "assets/img/evento-4.webp"
         },
         {
           "title": "Espelho d’água",
-          "text": "autoimagem"
+          "text": "autoimagem",
+          "image": "assets/img/evento-3.webp"
         },
         {
           "title": "Magia do Mar",
-          "text": "pé na areia"
+          "text": "pé na areia",
+          "image": "assets/img/evento-2.webp"
         },
         {
           "title": "Lua cheia",
-          "text": "surf terapêutico"
+          "text": "surf terapêutico",
+          "image": "assets/img/evento-6.webp"
         }
       ],
       "moreLabel": "Ver mais no Instagram @abichaodomar"
@@ -385,9 +395,9 @@
     {
       "id": "aguas-de-gaia",
       "type": "gaia",
-      "name": "Bate e Volta com a Bichão",
+      "name": "Bate e Volta da Bichão",
       "pill": "Conheça também",
-      "title": "Águas de Gaia",
+      "title": "Bate e Volta da Bichão",
       "sub": "Aulas de surf só para mulheres · mais de 7 mil mulheres já levadas ao oceano",
       "text": "Se a Bichão abriu a porta e você quer seguir no mar, o Águas de Gaia é o próximo passo: aulas de surf num ambiente só de mulheres, para aprender a ler o mar, remar e ficar de pé na prancha com segurança e no seu ritmo.",
       "items": [
@@ -395,7 +405,8 @@
         "Do primeiro contato com a prancha à primeira onda",
         "Ambiente seguro, acolhedor e sem julgamento"
       ],
-      "ctaLabel": "Quero aula de surf no Águas de Gaia"
+      "ctaLabel": "Quero aula de surf no Águas de Gaia",
+      "image": "assets/img/gaia.webp"
     }
   ]
 }

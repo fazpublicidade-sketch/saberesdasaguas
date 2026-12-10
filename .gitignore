@@ -9,3 +9,4 @@ node_modules
 # arquivos pessoais / segredos nunca vão para o site
 *.txt
 Cris_dados*
+media/

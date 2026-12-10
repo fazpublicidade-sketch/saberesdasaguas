@@ -1,4 +1,4 @@
-import { TYPES, SETTINGS_FIELDS, newTextBlock } from "/lib/schema.js";
+import { TYPES, SETTINGS_FIELDS, newTextBlock, BRAND_IMAGES } from "/lib/schema.js";
 
 const $ = (q) => document.querySelector(q);
 const h = (tag, attrs = {}, ...kids) => {
@@ -107,7 +107,64 @@ const inputFor = (f, obj, key, onChange) => {
   if (f.kind === "text") return h("textarea", { value: obj[key], oninput: (e) => set(e.target.value) });
   return h("input", { type: "text", value: obj[key], oninput: (e) => set(e.target.value) });
 };
-const field = (f, obj, onChange) => h("label", { class: "f" }, h("span", {}, f.label), inputFor(f, obj, f.key, onChange));
+const field = (f, obj, onChange) => f.kind === "image" ? imageField(f, obj) : h("label", { class: "f" }, h("span", {}, f.label), inputFor(f, obj, f.key, onChange));
+
+/* ---------- imagens ---------- */
+const srcUrl = (v) => (v && v.startsWith("assets/") ? "/" + v : v);
+
+/* reduz a foto no navegador antes de enviar (máx. 1600 px) */
+async function shrink(file) {
+  const bmp = await createImageBitmap(file).catch(() => { throw new Error("Não consegui abrir essa foto. Use JPG ou PNG (fotos .HEIC do iPhone: exporte como JPG)."); });
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const c = Object.assign(document.createElement("canvas"), { width: Math.round(bmp.width * k), height: Math.round(bmp.height * k) });
+  c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+  let blob = await new Promise((r) => c.toBlob(r, "image/webp", 0.85));
+  if (!blob || blob.type !== "image/webp") blob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+  return new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+}
+
+function imageField(f, obj) {
+  const v = obj[f.key];
+  const msg = h("small", { class: "imgf__msg" });
+  const input = h("input", { type: "file", accept: "image/jpeg,image/png,image/webp", hidden: true, onchange: async (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    msg.textContent = "Enviando foto…"; msg.className = "imgf__msg";
+    try {
+      const data64 = await shrink(file);
+      const j = await api("/api/upload", { method: "POST", body: JSON.stringify({ data: data64 }) });
+      obj[f.key] = j.src; markDirty(); render();
+      status("Foto enviada. Clique em Salvar alterações para publicar.", "dirty");
+    } catch (err) { msg.textContent = err.message; msg.className = "imgf__msg err"; }
+  } });
+  return h("div", { class: "f imgf" },
+    h("span", {}, f.label),
+    h("div", { class: "imgf__row" },
+      h("div", { class: "imgf__prev" }, v ? h("img", { src: srcUrl(v), alt: "" }) : h("em", {}, v === "" ? "Sem imagem" : "Imagem padrão")),
+      h("div", { class: "imgf__btns" },
+        h("button", { type: "button", class: "b b--blue b--small", onclick: () => input.click() }, "⬆ Enviar foto do computador"),
+        h("button", { type: "button", class: "b b--ghost b--small", onclick: () => openGallery((src) => { obj[f.key] = src; markDirty(); render(); }) }, "Escolher da galeria"),
+        f.required ? null : h("button", { type: "button", class: "b b--danger b--small", disabled: v === "", onclick: () => { obj[f.key] = ""; markDirty(); render(); } }, "Sem imagem"),
+        msg)),
+    input);
+}
+
+async function openGallery(onPick) {
+  const close = () => dlg.remove();
+  const grid = (list) => h("div", { class: "gal__grid" }, list.map((it) =>
+    h("button", { type: "button", class: "gal__item", title: it.label || "", onclick: () => { onPick(it.src); close(); } },
+      h("img", { src: srcUrl(it.src), alt: it.label || "", loading: "lazy" }), it.label ? h("small", {}, it.label) : null)));
+  const sent = h("div", {}, h("p", { class: "gal__empty" }, "Carregando…"));
+  const dlg = h("div", { class: "gal", onclick: (e) => { if (e.target === dlg) close(); } },
+    h("div", { class: "gal__box", role: "dialog", "aria-modal": "true", "aria-label": "Galeria de imagens" },
+      h("header", {}, h("strong", {}, "Escolha uma imagem"), h("button", { type: "button", class: "icon", onclick: close, "aria-label": "Fechar" }, "✕")),
+      h("h3", {}, "Fotos enviadas pelo painel"), sent,
+      h("h3", {}, "Fotos e ilustrações da marca"), grid(BRAND_IMAGES)));
+  document.body.append(dlg);
+  try {
+    const j = await api("/api/upload");
+    sent.replaceChildren(j.files.length ? grid(j.files.map((src) => ({ src }))) : h("p", { class: "gal__empty" }, "Nenhuma foto enviada ainda."));
+  } catch (err) { sent.replaceChildren(h("p", { class: "gal__empty" }, err.message)); }
+}
 
 const move = (a, i, d) => { const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; markDirty(); render(); };
 
@@ -165,9 +222,11 @@ function render() {
           if (!confirm(`Excluir o bloco “${b.name}” do site?\n\nSe salvar e se arrepender, a agência consegue recuperar pelo histórico.`)) return;
           data.blocks.splice(i, 1); sel = data.blocks[Math.min(i, data.blocks.length - 1)]?.id || "settings"; markDirty(); render();
         } }, "Excluir bloco"))),
-    field({ key: "name", label: "Nome do bloco (só aparece aqui no painel)", kind: "line" }, b, renderList),
     TIP,
-    t.fields.map((f) => f.kind === "list" ? listGroup(f, b) : f.kind === "items" ? itemsGroup(f, b) : field(f, b))].flat());
+    t.fields.map((f) => f.kind === "list" ? listGroup(f, b) : f.kind === "items" ? itemsGroup(f, b) : field(f, b)),
+    h("details", { class: "namebox" },
+      h("summary", {}, "Nome deste bloco na lista do painel (não aparece no site)"),
+      field({ key: "name", label: "Nome na lista à esquerda", kind: "line" }, b, renderList))].flat());
 }
 
 /* entra direto se já tiver sessão */

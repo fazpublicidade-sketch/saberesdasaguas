@@ -66,7 +66,7 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
 
   /* scroll suave (Lenis) — no toque mantém o scroll nativo do celular */
   if (window.Lenis) {
-    const lenis = (window.lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false }));
+    const lenis = (window.lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: false, gestureOrientation: "both" }));
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -179,10 +179,35 @@ if (!window.gsap || !window.ScrollTrigger || reduce) {
   mm.add("(min-width: 701px)", () => { /* no celular os cards ficam empilhados */
     const track = document.querySelector(".powers__track");
     const dist = () => track.scrollWidth - innerWidth;
-    gsap.to(track, {
+    const bar = $(".powers__bar span");
+    const arrows = document.querySelectorAll(".powers__arrow");
+    const tw = gsap.to(track, {
       x: () => -dist(), ease: "none",
-      scrollTrigger: { trigger: ".powers", pin: ".powers__pin", start: "top top", end: () => "+=" + dist(), scrub: 1, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: ".powers", pin: ".powers__pin", start: "top top", end: () => "+=" + dist(), scrub: 1, invalidateOnRefresh: true,
+        onUpdate: (s) => {
+          if (bar) bar.style.width = (s.progress * 100).toFixed(1) + "%";
+          arrows[0] && (arrows[0].disabled = s.progress < 0.01);
+          arrows[1] && (arrows[1].disabled = s.progress > 0.99);
+        },
+      },
     });
+    const st = tw.scrollTrigger;
+    /* o deslocamento lateral é igual ao vertical: andar X px para o lado = rolar X px */
+    const go = (y, immediate) => (window.lenis ? lenis.scrollTo(y, { immediate, duration: 0.9 }) : window.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" }));
+    const clamp = (y) => Math.min(Math.max(y, st.start), st.end);
+    const step = () => { const c = track.querySelector(".power"); return c ? c.offsetWidth + parseFloat(getComputedStyle(track).gap || 0) : 400; };
+    const onArrow = (e) => go(clamp(st.start + st.progress * (st.end - st.start) + step() * +e.currentTarget.dataset.dir));
+    arrows.forEach((a) => a.addEventListener("click", onArrow));
+    /* arrastar com o mouse */
+    let drag = null;
+    const down = (e) => { if (e.button !== 0) return; drag = { x: e.clientX, y: window.scrollY }; track.classList.add("is-drag"); };
+    const move = (e) => { if (!drag) return; go(clamp(drag.y - (e.clientX - drag.x) * 1.2), true); };
+    const up = () => { drag = null; track.classList.remove("is-drag"); };
+    track.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    return () => { arrows.forEach((a) => a.removeEventListener("click", onArrow)); track.removeEventListener("pointerdown", down); window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", up); };
   });
 
   mm.add("(max-width: 700px)", () => {

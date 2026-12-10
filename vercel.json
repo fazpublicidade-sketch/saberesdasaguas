@@ -1,15 +1,54 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/", "destination": "/api/page" }],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page"
+    },
+    {
+      "source": "/media/:name",
+      "destination": "/api/media?name=:name"
+    }
+  ],
   "redirects": [
-    { "source": "/clube", "destination": "/", "permanent": false },
-    { "source": "/index.html", "destination": "/", "permanent": false }
+    {
+      "source": "/clube",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "functions": {
-    "api/*.js": { "includeFiles": "{content,lib}/**" }
+    "api/*.js": {
+      "includeFiles": "{content,lib}/**"
+    }
   },
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/admin(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
   ]
 }
