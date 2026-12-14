@@ -15,6 +15,7 @@
   <form class="login__box" id="loginForm">
     <img src="/assets/img/logo-concha.webp" alt="A Bichão do Mar">
     <h1>Painel do site</h1>
+    <p class="login__sub">Entre com a senha para editar o site.</p>
     <label for="pw">Senha</label>
     <div class="pw">
       <input type="password" id="pw" autocomplete="current-password" required>
@@ -22,28 +23,35 @@
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path class="pw__slash" stroke="currentColor" stroke-width="2" d="M4 4l16 16"/></svg>
       </button>
     </div>
-    <button class="b b--red" type="submit">Entrar</button>
+    <button class="b b--primary b--block" type="submit">Entrar</button>
     <p class="login__err" id="loginErr" role="alert"></p>
   </form>
 </section>
 
 <!-- painel -->
 <div class="app" id="app" hidden>
-  <header class="top">
-    <div class="top__brand"><img src="/assets/img/simbolo.webp" alt=""><strong>Painel do site</strong></div>
-    <span class="top__status" id="status" role="status"></span>
-    <a class="b b--ghost" href="/" target="_blank" rel="noopener">Ver site ↗</a>
-    <button class="b b--red" id="saveBtn" type="button" disabled>Salvar alterações</button>
-    <button class="b b--ghost" id="logoutBtn" type="button">Sair</button>
-  </header>
-
   <aside class="side">
-    <button class="side__item side__item--cfg" data-sel="settings" type="button">⚙ Links, WhatsApp e checkout</button>
+    <div class="side__brand"><img src="/assets/img/simbolo.webp" alt=""><div><strong>Bichão do Mar</strong><small>Painel do site</small></div></div>
+    <button class="side__item side__item--cfg" data-sel="settings" type="button">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.5.5M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.5-.5"/></svg>
+      Links, WhatsApp e checkout</button>
     <p class="side__label">Blocos do site, na ordem</p>
     <ol class="side__list" id="blockList"></ol>
-    <button class="b b--blue b--block" id="addBtn" type="button">+ Incluir bloco de texto</button>
-    <p class="side__hint">O bloco novo entra logo depois do bloco selecionado.</p>
+    <div class="side__foot">
+      <button class="b b--primary b--block" id="addBtn" type="button">+ Incluir bloco de texto</button>
+      <p class="side__hint">O bloco novo entra logo depois do bloco selecionado.</p>
+    </div>
   </aside>
+
+  <header class="top">
+    <div class="top__title"><small>Conteúdo do site</small><strong>saberesdasaguas</strong></div>
+    <span class="top__status" id="status" role="status"></span>
+    <a class="b b--ghost" href="/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      Ver site</a>
+    <button class="b b--primary" id="saveBtn" type="button" disabled>Salvar alterações</button>
+    <button class="b b--ghost" id="logoutBtn" type="button">Sair</button>
+  </header>
 
   <main class="editor" id="editor"></main>
 </div>

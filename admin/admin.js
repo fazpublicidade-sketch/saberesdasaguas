@@ -141,7 +141,7 @@ function imageField(f, obj) {
     h("div", { class: "imgf__row" },
       h("div", { class: "imgf__prev" }, v ? h("img", { src: srcUrl(v), alt: "" }) : h("em", {}, v === "" ? "Sem imagem" : "Imagem padrão")),
       h("div", { class: "imgf__btns" },
-        h("button", { type: "button", class: "b b--blue b--small", onclick: () => input.click() }, "⬆ Enviar foto do computador"),
+        h("button", { type: "button", class: "b b--primary b--small", onclick: () => input.click() }, "⬆ Enviar foto do computador"),
         h("button", { type: "button", class: "b b--ghost b--small", onclick: () => openGallery((src) => { obj[f.key] = src; markDirty(); render(); }) }, "Escolher da galeria"),
         f.required ? null : h("button", { type: "button", class: "b b--danger b--small", disabled: v === "", onclick: () => { obj[f.key] = ""; markDirty(); render(); } }, "Sem imagem"),
         msg)),
