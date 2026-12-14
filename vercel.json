@@ -20,6 +20,16 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/whatsapp",
+      "destination": "https://wa.me/5511995950422?text=Oi%2C%20Cris!%20Sou%20do%20Clube%20da%20Bich%C3%A3o%20do%20Mar%20%F0%9F%8C%8A",
+      "permanent": false
+    },
+    {
+      "source": "/zap",
+      "destination": "https://wa.me/5511995950422?text=Oi%2C%20Cris!%20Sou%20do%20Clube%20da%20Bich%C3%A3o%20do%20Mar%20%F0%9F%8C%8A",
+      "permanent": false
     }
   ],
   "functions": {
