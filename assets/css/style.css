@@ -478,3 +478,7 @@ details p{margin:0 0 1.2rem}
   .powers__track{cursor:auto}
   .power img.is-photo{position:static;width:70%;max-width:260px;max-height:none;margin:1rem 0 1.5rem auto;align-self:flex-end}
 }
+
+/* foto da capa enviada pelo painel */
+.L--bichao.is-up{border-radius:22px;max-height:82vh;width:auto;max-width:49.5%;object-fit:contain}
+@media (max-width:700px){.L--bichao.is-up{max-width:84%;max-height:56vh}}
